@@ -1,0 +1,26 @@
+===== TechNova Server Report =====
+Date: Mon Dec 21 17:56:56 UTC 2026
+Hostname: technova-server
+
+--- Disk Usage ---
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          48G   16G   30G  35% /
+
+--- Listing of /srv/technova ---
+/srv/technova:
+total 12
+drwxrws--- 2 root devgrp   4096 Dec 21 17:55 dev
+drwxr-x--- 2 root guestgrp 4096 Dec 21 17:54 guest
+drwxrws--- 2 root staffgrp 4096 Dec 21 17:55 staff
+
+/srv/technova/dev:
+total 0
+-rw-r--r-- 1 sara devgrp 0 Dec 21 17:55 test.txt
+
+/srv/technova/guest:
+total 4
+-rw-r--r-- 1 root root 15 Dec 21 17:54 welcome.txt
+
+/srv/technova/staff:
+total 0
+-rw-r--r-- 1 ali staffgrp 0 Dec 21 17:55 test.txt

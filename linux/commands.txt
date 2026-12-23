@@ -1,0 +1,58 @@
+# Module 4: Linux Server and Containers - commands used
+
+# ===== On Kali (host) =====
+sudo apt update
+sudo apt install -y docker.io
+sudo systemctl enable --now docker
+sudo docker run hello-world
+mkdir -p ~/technova/linux ~/technova/web
+sudo docker run -it --name technova-server --hostname technova-server -v "$HOME/technova/linux:/project/linux" -w /project ubuntu bash
+
+# ===== Inside the container (technova-server) =====
+mkdir -p /srv/technova/staff /srv/technova/dev /srv/technova/guest
+groupadd staffgrp
+groupadd devgrp
+groupadd guestgrp
+useradd -m -s /bin/bash -g staffgrp ali
+useradd -m -s /bin/bash -g devgrp sara
+useradd -m -s /bin/bash -g guestgrp hamza
+id ali; id sara; id hamza
+chown root:staffgrp /srv/technova/staff
+chown root:devgrp /srv/technova/dev
+chown root:guestgrp /srv/technova/guest
+chmod 2770 /srv/technova/staff
+chmod 2770 /srv/technova/dev
+chmod 750 /srv/technova/guest
+echo "Welcome, guest" > /srv/technova/guest/welcome.txt
+ls -l /srv/technova
+su - ali -c "touch /srv/technova/staff/test.txt && echo staff can write"
+su - sara -c "touch /srv/technova/dev/test.txt && echo dev can write"
+su - hamza -c "cat /srv/technova/guest/welcome.txt"
+su - hamza -c "touch /srv/technova/guest/x.txt"
+su - hamza -c "ls /srv/technova/staff"
+cat > linux/server_report.sh << 'EOF'
+#!/bin/bash
+echo "===== TechNova Server Report ====="
+echo "Date: $(date)"
+echo "Hostname: $(hostname)"
+echo
+echo "--- Disk Usage ---"
+df -h /
+echo
+echo "--- Listing of /srv/technova ---"
+ls -lR /srv/technova
+EOF
+cat linux/server_report.sh
+chmod +x linux/server_report.sh
+./linux/server_report.sh
+./linux/server_report.sh > linux/report_output.txt
+cat linux/report_output.txt
+history > linux/commands.txt
+
+# ===== Back on Kali (host): publish the website =====
+cp ~/Downloads/index.html ~/Downloads/style.css ~/Downloads/script.js ~/technova/web/
+chmod -R a+rX ~/technova/web
+sudo docker run -d --name technova-web -p 8080:80 -v "$HOME/technova/web:/usr/share/nginx/html:ro" nginx
+sudo docker ps
+# Then open http://localhost:8080 in Firefox
+sudo chown -R $USER:$USER ~/technova
