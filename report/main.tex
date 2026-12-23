@@ -1,0 +1,414 @@
+\documentclass[12pt,a4paper]{article}
+
+% ---------- Preamble ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\definecolor{technovablue}{RGB}{20,70,120}
+
+\titleformat{\section}{\large\bfseries\color{technovablue}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.8em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{TechNova Secure Solutions}
+\fancyhead[R]{Final Project Report}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setstretch{1.15}
+\setlength{\parskip}{0.6em}
+\setlength{\parindent}{0pt}
+
+% ---------- Document ----------
+\begin{document}
+
+% ---------- Title Page ----------
+\begin{titlepage}
+\begin{center}
+
+\vspace*{1.5cm}
+
+{\Huge\bfseries\color{technovablue} TechNova Secure Solutions\par}
+\vspace{0.6cm}
+{\Large Final Project Report\par}
+
+\vspace{1.5cm}
+
+{\large\bfseries Submitted By\par}
+\vspace{0.5cm}
+
+\begin{tabular}{ll}
+\toprule
+\textbf{Student Name} & \textbf{Roll Number} \\
+\midrule
+Minahil Tahir & 024720/BECS/F26 \\
+Sidra Tariq & 024833/BECS/F26 \\
+Malaika Shabir & 024752/BECS/F26 \\
+Alesha Habib & 024671/BECS/F26 \\
+Bushra Rizwan & 023592/BECS/F26 \\
+Ammara & [Roll Number] \\
+\bottomrule
+\end{tabular}
+
+\vspace{1.5cm}
+
+{\large\bfseries Submitted To\par}
+\vspace{0.4cm}
+Instructor: [Dr. Hassan Haider] \\
+Course: [Computer Workshop Lab] \\
+Department: [DECE] \\
+University: [IIUI] \\
+Session: F26
+
+\vfill
+December 2026
+
+\end{center}
+\end{titlepage}
+
+% ---------- Declaration ----------
+\section*{Declaration}
+\addcontentsline{toc}{section}{Declaration}
+
+We declare that this project report titled \textbf{``TechNova Secure Solutions''} is our own group work. The information, design, code and documentation presented in this report were prepared for academic purposes.
+
+All project files, including documentation, network design, website files, Linux scripts, Python analysis, security configuration and screenshots, have been organized and uploaded to GitHub for submission and evaluation.
+
+\newpage
+
+% ---------- Acknowledgement ----------
+\section*{Acknowledgement}
+\addcontentsline{toc}{section}{Acknowledgement}
+
+We are thankful to our instructor for guidance and support throughout this project. Her instructions helped us understand the practical requirements of designing a complete and secure IT infrastructure for a small company.
+
+We also thank our group members for their cooperation and contribution in completing all modules of this project.
+
+This project helped us understand how hardware, networking, operating systems, web development, Linux administration, Python programming and cybersecurity work together in a real office environment.
+
+% ---------- Abstract ----------
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+TechNova Secure Solutions is a small technology company that requires a secure, reliable and well-organized IT infrastructure. This project presents a complete office IT setup for the company.
+
+The project includes hardware selection, operating system planning, network design, IP addressing, website development, Linux server administration, login log investigation, Windows security configuration and final documentation through GitHub.
+
+The purpose of this project is to create a practical and secure working environment in which employees can perform their tasks efficiently while company systems and data remain protected.
+
+\textbf{Keywords:} Hardware, Networking, VLSM, Cisco Packet Tracer, HTML, CSS, JavaScript, Linux, Bash, Python, Pandas, Matplotlib, PowerShell, Cybersecurity, GitHub
+
+\newpage
+\tableofcontents
+\newpage
+
+% ---------- Abbreviations ----------
+\section*{List of Abbreviations}
+\addcontentsline{toc}{section}{List of Abbreviations}
+
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Abbreviation} & \textbf{Full Form} \\
+\midrule
+CPU & Central Processing Unit \\
+RAM & Random Access Memory \\
+SSD & Solid State Drive \\
+NVMe & Non-Volatile Memory Express \\
+IP & Internet Protocol \\
+VLSM & Variable Length Subnet Masking \\
+HTML & HyperText Markup Language \\
+CSS & Cascading Style Sheets \\
+OS & Operating System \\
+IT & Information Technology \\
+\bottomrule
+\end{tabularx}
+
+\newpage
+
+% ---------- Main Report ----------
+\section{Introduction}
+
+TechNova Secure Solutions is a small technology company that requires a secure, reliable and well-organized IT infrastructure. This project designs a complete office setup for the company, including computer hardware, operating systems, network design, IP addressing, a company website, Linux server administration, login security analysis and Windows security settings.
+
+The main objective of this project is to build a practical IT environment in which employees can work efficiently while company data and systems remain protected.
+
+\section{Project Objectives}
+
+The objectives of this project are:
+
+\begin{itemize}
+    \item Select suitable hardware for staff workstations and a small server.
+    \item Choose appropriate operating systems for developers and office staff.
+    \item Design a secure office network using Cisco Packet Tracer.
+    \item Calculate IP subnets for different departments using VLSM.
+    \item Develop a simple and responsive company website.
+    \item Perform basic Linux server administration tasks.
+    \item Analyze login records to identify suspicious IP addresses.
+    \item Apply Windows security policies to protect office computers.
+    \item Organize and submit the complete project through GitHub.
+\end{itemize}
+
+\section{Module 1: Hardware and Operating System Plan}
+
+In this module, hardware was selected according to the needs and budget of the company.
+
+\subsection{Lab PC Specifications}
+
+The available lab computer has the following specifications:
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Component} & \textbf{Specification} \\
+\midrule
+Computer & Lenovo ThinkPad T470 \\
+Processor & Intel Core i5-6300U @ 2.40 GHz \\
+RAM & 16 GB \\
+Storage & 256 GB SSD \\
+Operating System & Windows 10 Pro \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Staff Workstation}
+
+A staff workstation was designed within a budget of \textbf{PKR 120,000}. The selected system includes an Intel Core i5 processor, 16 GB DDR4 RAM and fast SSD storage. This configuration is suitable for office work, web browsing, Microsoft Office, online meetings and multitasking.
+
+\subsection{Small Server}
+
+A small server was designed within a budget of \textbf{PKR 300,000}. The server uses a powerful Intel Core i7 processor, 32 GB RAM, NVMe storage for speed and an additional hard disk for backup. A reliable power supply was selected because the server may need to run for long hours.
+
+\subsection{Operating System Plan}
+
+Windows was selected as the main operating system for developers because it supports Microsoft Office and commonly used university and office software. Ubuntu Linux will be used inside a virtual machine for programming, Docker and server-related work.
+
+Using Linux in a virtual machine is safer than dual booting because a mistake in Linux will not damage the main Windows installation. At least 16 GB RAM is recommended so that Windows and the Linux virtual machine can run smoothly together.
+
+\subsection{Module 1 Conclusion}
+
+Suitable hardware was selected for both staff workstations and the company server. Windows and Linux were planned together so that developers can use office software as well as programming and server tools.
+
+\section{Module 2: Network Design and IP Addressing}
+
+A star topology network was designed in Cisco Packet Tracer. In this design, computers are connected through a central switch, which makes the network easy to manage and troubleshoot.
+
+The network was divided into departments such as Staff, Developers and Guests. VLSM subnetting was used so that each department received an IP range according to the number of devices required. This method reduces the wastage of IP addresses.
+
+Static IP addresses were assigned to the Developers network devices. Each device was configured with an IP address, subnet mask and default gateway.
+
+Connectivity was tested using ping commands. The tests were successful, which showed that devices inside the Developers subnet could communicate with each other correctly.
+
+\subsection{Module 2 Conclusion}
+
+The star topology worked successfully. VLSM subnetting provided separate networks for the departments, and static IP addressing made device management easier.
+
+\section{Module 3: Company Website}
+
+A simple company website was developed using HTML, CSS and JavaScript.
+
+The website contains:
+
+\begin{itemize}
+    \item A header with the company name and navigation links
+    \item Information about TechNova Secure Solutions
+    \item A section describing company services
+    \item A contact form
+    \item JavaScript form validation
+    \item A responsive layout for different screen sizes
+\end{itemize}
+
+HTML was used to create the structure of the website. CSS was used for colours, spacing, layout and design. JavaScript was used to check the contact form and display messages to the user.
+
+The website presents the company in a professional way and allows visitors to learn about its services and contact the company.
+
+\subsection{Module 3 Conclusion}
+
+A simple, responsive and professional company website was successfully developed using HTML, CSS and JavaScript.
+
+\section{Module 4: Linux Server Administration}
+
+Basic Linux administration tasks were performed in this module. A directory structure was created for TechNova, and separate folders were made for different departments.
+
+Important Linux commands were used to:
+
+\begin{itemize}
+    \item Create directories
+    \item Create and edit files
+    \item Display file contents
+    \item Check disk usage
+    \item View directory listings
+    \item Check file and folder permissions
+    \item Display system information
+    \item View command history
+\end{itemize}
+
+A shell script named \texttt{server\_report.sh} was also created. The script displays the date, hostname, disk usage and the contents of the TechNova directory.
+
+The output of the script was saved in \texttt{report\_output.txt}. This shows how Linux scripts can automate repeated administration tasks and generate server reports quickly.
+
+\subsection{Module 4 Conclusion}
+
+Linux commands and a Bash script were used successfully for basic server administration and automatic report generation.
+
+\section{Module 5: Login Log Investigation}
+
+In this module, login records were analyzed using Python, Pandas and Matplotlib in Google Colab.
+
+The purpose of the analysis was to compare successful and failed login attempts and identify source IP addresses with an unusually high number of failed logins.
+
+The Python program:
+
+\begin{itemize}
+    \item Loaded the login data from a CSV file
+    \item Counted successful and failed login attempts
+    \item Found the most targeted usernames
+    \item Identified suspicious IP addresses
+    \item Created charts to visualize the results
+    \item Saved suspicious IP addresses in a separate file
+    \item Generated Windows firewall commands to block suspicious addresses
+\end{itemize}
+
+The analysis showed that some IP addresses made repeated failed login attempts. Such activity may indicate password-guessing or brute-force attacks. However, a high number of failed attempts is only an indicator for investigation; it is not complete proof of an attack.
+
+Blocking suspicious IP addresses and using strong passwords can reduce this risk.
+
+\subsection{Module 5 Conclusion}
+
+Python was used successfully to analyze login records, identify suspicious activity and generate firewall blocking commands.
+
+\section{Module 6: Secure the Office}
+
+Windows security settings were applied to protect office computers. A PowerShell script named \texttt{secure\_office.ps1} was created for this purpose.
+
+The security measures include:
+
+\begin{itemize}
+    \item Creating separate user accounts
+    \item Using strong passwords
+    \item Applying password policies
+    \item Locking accounts after repeated failed login attempts
+    \item Enabling Windows Firewall
+    \item Controlling unnecessary services
+    \item Restricting access to important folders
+    \item Keeping Windows and antivirus software updated
+\end{itemize}
+
+These settings help protect the office systems from unauthorized access and reduce the effect of password attacks.
+
+\subsection{Module 6 Conclusion}
+
+Windows security policies and PowerShell were used to improve the protection of office computers against unauthorized access.
+
+\section{Module 7: Final Documentation and GitHub Submission}
+
+In this module, all project files were organized and uploaded to GitHub. Separate folders were created for documentation, networking, website development, Linux administration, Python analysis, security and screenshots.
+
+GitHub was used for version control and project submission. It keeps a record of file changes and allows the complete project to be accessed from one place. A final report was also prepared to explain the purpose, working and results of every module.
+
+Screenshots were added as evidence of the practical work. The organized folder structure makes the project easy to understand, evaluate and maintain in the future.
+
+\subsection{Module 7 Conclusion}
+
+The complete TechNova Secure Solutions project was successfully documented and uploaded to GitHub. This provides a professional and organized method of submitting and presenting the final project.
+
+\section{Tools and Technologies Used}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Tool / Technology} & \textbf{Purpose} \\
+\midrule
+Cisco Packet Tracer & Network design and testing \\
+HTML & Website structure \\
+CSS & Website design \\
+JavaScript & Website interaction and form validation \\
+Linux & Server administration \\
+Bash & Automation and server reporting \\
+Python & Login log analysis \\
+Pandas & Data analysis \\
+Matplotlib & Charts and visualization \\
+PowerShell & Windows security configuration \\
+GitHub & Project storage and version control \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Project Structure}
+
+The project is organized into separate folders:
+
+\begin{itemize}
+    \item \texttt{docs} contains the hardware and operating system plan.
+    \item \texttt{network} contains the IP plan and Packet Tracer file.
+    \item \texttt{web} contains the website files.
+    \item \texttt{linux} contains Linux commands, scripts and output.
+    \item \texttt{python} contains the login analysis program and results.
+    \item \texttt{security} contains Windows security files.
+    \item \texttt{screenshots} contains practical screenshots.
+    \item \texttt{report} contains this final report.
+\end{itemize}
+
+This structure makes the project easy to understand, maintain and evaluate.
+
+\section{Results}
+
+All major modules of the project were completed successfully:
+
+\begin{itemize}
+    \item Suitable hardware was selected within the given budgets.
+    \item An operating system plan was prepared for developers.
+    \item The office network was designed and tested successfully.
+    \item VLSM subnetting was calculated for different departments.
+    \item A responsive company website was developed.
+    \item Linux administration commands and a reporting script were created.
+    \item Suspicious login activity was identified through Python analysis.
+    \item Windows security measures were prepared using PowerShell.
+    \item The complete project was documented and uploaded to GitHub.
+\end{itemize}
+
+\section{Conclusion}
+
+The TechNova Secure Solutions project demonstrates how different areas of information technology work together in a real office environment. Hardware selection, networking, web development, Linux administration, data analysis and cybersecurity are all important parts of a complete IT system.
+
+Through this project, practical skills were developed in system planning, network configuration, programming, server administration and security management. The final system provides a secure and organized foundation for a small technology company.
+
+\section{Future Improvements}
+
+In the future, the project can be improved by:
+
+\begin{itemize}
+    \item Adding a database to the company website
+    \item Using a dedicated firewall for network security
+    \item Adding automatic backups for important company data
+    \item Installing monitoring tools on the server
+    \item Using two-factor authentication for user accounts
+    \item Expanding the network for more departments and employees
+\end{itemize}
+
+\section{GitHub Repository}
+
+The complete project, including source code, documentation, network files and screenshots, is available at:
+
+\begin{center}
+\url{https://github.com/Minahil384/technova-project}
+\end{center}
+
+\vspace{1cm}
+\begin{center}
+\textbf{End of Report}
+\end{center}
+
+\end{document}
